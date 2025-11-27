@@ -11,7 +11,7 @@
  */
 
 // API Key de OpenAI (configurar con tu clave real para producción)
-const OPENAI_API_KEY = 'TU_API_KEY_AQUI'; // Reemplaza con tu API key
+const OPENAI_API_KEY = ''; // Reemplaza con tu API key real o deja vacío para modo fallback
 
 export const aiService = {
   /**
@@ -22,6 +22,11 @@ export const aiService = {
    * @returns {Promise<string>} Respuesta de la IA
    */
   async chat(message) {
+    // Si no hay API key válida, usar directamente el fallback (sin hacer llamadas que fallarán)
+    if (!OPENAI_API_KEY || OPENAI_API_KEY === '' || OPENAI_API_KEY === 'TU_API_KEY_AQUI') {
+      return this.getFallbackResponse(message);
+    }
+
     try {
       // Intentar conectar con la API de OpenAI
       const response = await fetch('https://api.openai.com/v1/chat/completions', {
